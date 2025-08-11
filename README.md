@@ -1,6 +1,6 @@
 # Overview
 
-This is a medical text translation application that converts German medical texts into "Leichte Sprache" (Easy Language) using OpenAI's GPT-4o API. The application is designed to make complex medical information accessible to people with learning difficulties or limited German language skills. It features a Flask-based web interface where users can input medical text and receive simplified translations following strict Leichte Sprache guidelines.
+This is a medical text translation application that converts German medical texts into "Leichte Sprache" (Easy Language) using Googles's Gemini 2.5 API. The application is designed to make complex medical information accessible to people with learning difficulties or limited German language skills. It features a Flask-based web interface where users can input medical text and receive simplified translations following strict Leichte Sprache guidelines.
 
 # User Preferences
 
