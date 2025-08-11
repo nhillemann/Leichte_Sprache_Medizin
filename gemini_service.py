@@ -1,18 +1,20 @@
 import os
 import logging
-from openai import OpenAI
+from google import genai
+from google.genai import types
 
-# the newest OpenAI model is "gpt-4o" which was released May 13, 2024.
-# do not change this unless explicitly requested by the user
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
-openai_client = OpenAI(api_key=OPENAI_API_KEY)
+# Using Google Gemini API for text translation
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+gemini_client = genai.Client(api_key=GEMINI_API_KEY)
 
 def translate_to_leichte_sprache(text):
     """
-    Translate German medical text to Leichte Sprache using OpenAI API
+    Translate German medical text to Leichte Sprache using Google Gemini API
     """
     try:
         # Detailed prompt for Leichte Sprache conversion following all rules
+        system_prompt = """Du bist ein Experte für Leichte Sprache und hilfst dabei, komplexe deutsche Texte in einfache, verständliche Sprache zu übersetzen. Du folgst strikt allen Regeln der Leichten Sprache."""
+        
         prompt = f"""
 Du bist ein Experte für Leichte Sprache. Übersetze den folgenden deutschen medizinischen Text in Leichte Sprache.
 
@@ -37,34 +39,29 @@ ORIGINALTEXT:
 Übersetze diesen Text jetzt in Leichte Sprache. Achte besonders darauf, dass medizinische Begriffe erklärt werden und der Text für Menschen mit Lern-Schwierigkeiten verständlich ist.
 """
 
-        response = openai_client.chat.completions.create(
-            model="gpt-4o",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "Du bist ein Experte für Leichte Sprache und hilfst dabei, komplexe deutsche Texte in einfache, verständliche Sprache zu übersetzen. Du folgst strikt allen Regeln der Leichten Sprache."
-                },
-                {
-                    "role": "user",
-                    "content": prompt
-                }
+        response = gemini_client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=[
+                types.Content(role="user", parts=[types.Part(text=prompt)])
             ],
-            max_tokens=2000,
-            temperature=0.3
+            config=types.GenerateContentConfig(
+                system_instruction=system_prompt,
+                temperature=0.3,
+                max_output_tokens=2000
+            )
         )
         
-        content = response.choices[0].message.content
-        return content.strip() if content else ""
+        return response.text if response.text else ""
         
     except Exception as e:
-        logging.error(f"OpenAI API error: {str(e)}")
+        logging.error(f"Gemini API error: {str(e)}")
         error_msg = str(e)
         
         # Provide user-friendly error messages
         if "429" in error_msg or "quota" in error_msg.lower():
-            raise Exception("Das OpenAI API-Kontingent ist aufgebraucht. Bitte überprüfen Sie Ihren OpenAI-Plan und die Abrechnung.")
-        elif "401" in error_msg or "unauthorized" in error_msg.lower():
-            raise Exception("Der OpenAI API-Schlüssel ist ungültig. Bitte überprüfen Sie die Konfiguration.")
+            raise Exception("Das Gemini API-Kontingent ist aufgebraucht. Bitte warten Sie einen Moment und versuchen Sie es erneut.")
+        elif "401" in error_msg or "unauthorized" in error_msg.lower() or "api_key" in error_msg.lower():
+            raise Exception("Der Gemini API-Schlüssel ist ungültig oder fehlt. Bitte überprüfen Sie die Konfiguration.")
         elif "timeout" in error_msg.lower():
             raise Exception("Die Anfrage ist abgelaufen. Bitte versuchen Sie es erneut.")
         else:

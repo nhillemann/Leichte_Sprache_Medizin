@@ -20,7 +20,7 @@ Preferred communication style: Simple, everyday language.
   - `app.py`: Application factory and configuration
   - `routes.py`: Request handling and API endpoints
   - `models.py`: Database models
-  - `openai_service.py`: External AI service integration
+  - `gemini_service.py`: External AI service integration
 - **Database**: SQLite for development with configurable DATABASE_URL for production
 - **Session Management**: Flask sessions with configurable secret key
 
@@ -47,9 +47,10 @@ Preferred communication style: Simple, everyday language.
 # External Dependencies
 
 ## AI Services
-- **OpenAI API**: GPT-4o model for text translation
-- **Configuration**: API key via OPENAI_API_KEY environment variable
+- **Google Gemini API**: Gemini-2.5-flash model for text translation  
+- **Configuration**: API key via GEMINI_API_KEY environment variable
 - **Usage**: Complex prompt engineering for Leichte Sprache conversion with specific linguistic rules
+- **Benefits**: Generous free tier, reliable performance for German medical text translation
 
 ## Frontend Libraries
 - **Bootstrap 5**: UI framework for responsive design
@@ -59,7 +60,7 @@ Preferred communication style: Simple, everyday language.
 ## Python Dependencies
 - **Flask**: Web framework
 - **Flask-SQLAlchemy**: Database ORM integration
-- **OpenAI**: Official OpenAI Python client
+- **google-genai**: Official Google Gemini Python client
 - **Werkzeug**: WSGI utilities and middleware
 
 ## Infrastructure

@@ -1,7 +1,7 @@
 from flask import render_template, request, jsonify, flash
 from app import app, db
 from models import Translation
-from openai_service import translate_to_leichte_sprache
+from gemini_service import translate_to_leichte_sprache
 import logging
 
 @app.route('/')
