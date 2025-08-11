@@ -47,18 +47,33 @@ ORIGINALTEXT:
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 temperature=0.3,
-                max_output_tokens=2000
+                max_output_tokens=4000
             )
         )
         
-        logging.debug(f"Gemini response: {response}")
-        logging.debug(f"Response text: {response.text}")
+
         
         if response.text:
             return response.text.strip()
-        else:
-            logging.error("No text in Gemini response")
-            return "Fehler: Keine Antwort vom AI-Service erhalten."
+        elif response.candidates and len(response.candidates) > 0:
+            # Try to get content from candidates
+            candidate = response.candidates[0]
+            if candidate.content and candidate.content.parts:
+                for part in candidate.content.parts:
+                    if hasattr(part, 'text') and part.text:
+                        return part.text.strip()
+            
+            # Check finish reason for better error messages
+            if hasattr(candidate, 'finish_reason'):
+                if candidate.finish_reason.name == 'MAX_TOKENS':
+                    logging.error("Gemini response was cut off due to max tokens")
+                    return "Der Text war zu lang für die Übersetzung. Bitte verwenden Sie einen kürzeren Text."
+                elif candidate.finish_reason.name == 'SAFETY':
+                    logging.error("Gemini blocked response for safety reasons")
+                    return "Der Text konnte aus Sicherheitsgründen nicht übersetzt werden."
+        
+        logging.error("No text in Gemini response")
+        return "Fehler: Keine Antwort vom AI-Service erhalten."
         
     except Exception as e:
         logging.error(f"Gemini API error: {str(e)}")
