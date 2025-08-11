@@ -20,6 +20,11 @@ body {
     border-bottom: 3px solid var(--medical-green);
 }
 
+.medical-header .text-muted {
+    color: white !important;
+    opacity: 0.9;
+}
+
 .medical-header h1 {
     font-weight: 600;
     font-size: 1.8rem;
