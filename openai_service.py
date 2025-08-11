@@ -58,4 +58,14 @@ ORIGINALTEXT:
         
     except Exception as e:
         logging.error(f"OpenAI API error: {str(e)}")
-        raise Exception(f"Übersetzung fehlgeschlagen: {str(e)}")
+        error_msg = str(e)
+        
+        # Provide user-friendly error messages
+        if "429" in error_msg or "quota" in error_msg.lower():
+            raise Exception("Das OpenAI API-Kontingent ist aufgebraucht. Bitte überprüfen Sie Ihren OpenAI-Plan und die Abrechnung.")
+        elif "401" in error_msg or "unauthorized" in error_msg.lower():
+            raise Exception("Der OpenAI API-Schlüssel ist ungültig. Bitte überprüfen Sie die Konfiguration.")
+        elif "timeout" in error_msg.lower():
+            raise Exception("Die Anfrage ist abgelaufen. Bitte versuchen Sie es erneut.")
+        else:
+            raise Exception(f"Übersetzung fehlgeschlagen: Ein unerwarteter Fehler ist aufgetreten.")
