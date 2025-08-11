@@ -92,7 +92,14 @@ document.addEventListener('DOMContentLoaded', function() {
     function showTranslatedText(text) {
         hideLoadingState();
         
-        translatedContent.textContent = text;
+        // Format the text to preserve line breaks and basic formatting
+        const formattedText = text
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Bold text
+            .replace(/\*(.*?)\*/g, '<em>$1</em>') // Italic text
+            .replace(/\n/g, '<br>') // Line breaks
+            .replace(/•/g, '&bull;'); // Bullet points
+            
+        translatedContent.innerHTML = formattedText;
         emptyState.classList.add('d-none');
         loadingSpinner.classList.add('d-none');
         translatedText.classList.remove('d-none');
@@ -105,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Copy to clipboard function
     async function copyToClipboard() {
-        const text = translatedContent.textContent;
+        const text = translatedContent.innerText;
         
         try {
             await navigator.clipboard.writeText(text);

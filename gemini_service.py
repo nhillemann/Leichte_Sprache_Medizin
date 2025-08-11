@@ -51,7 +51,14 @@ ORIGINALTEXT:
             )
         )
         
-        return response.text if response.text else ""
+        logging.debug(f"Gemini response: {response}")
+        logging.debug(f"Response text: {response.text}")
+        
+        if response.text:
+            return response.text.strip()
+        else:
+            logging.error("No text in Gemini response")
+            return "Fehler: Keine Antwort vom AI-Service erhalten."
         
     except Exception as e:
         logging.error(f"Gemini API error: {str(e)}")
