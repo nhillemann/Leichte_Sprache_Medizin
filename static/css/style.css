@@ -1,0 +1,208 @@
+/* Medical Application Styling */
+:root {
+    --medical-blue: #0066cc;
+    --medical-green: #28a745;
+    --medical-red: #dc3545;
+    --medical-gray: #6c757d;
+    --light-blue: #e3f2fd;
+    --light-green: #e8f5e8;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    line-height: 1.6;
+}
+
+.medical-header {
+    background: linear-gradient(135deg, var(--medical-blue), #004499);
+    color: white;
+    border-bottom: 3px solid var(--medical-green);
+}
+
+.medical-header h1 {
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.input-card .card-header {
+    background-color: var(--medical-blue) !important;
+}
+
+.output-card .card-header {
+    background-color: var(--medical-green) !important;
+}
+
+.info-card .card-header {
+    background-color: var(--medical-gray) !important;
+    color: white;
+}
+
+/* Textarea and Input Styling */
+#inputText {
+    font-size: 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    resize: none;
+    transition: border-color 0.3s ease;
+}
+
+#inputText:focus {
+    border-color: var(--medical-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+}
+
+/* Button Styling */
+.btn-primary {
+    background-color: var(--medical-blue);
+    border-color: var(--medical-blue);
+    font-weight: 600;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #004499;
+    border-color: #004499;
+    transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    transform: none;
+}
+
+/* Loading Animation */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Translated Content Styling */
+.translated-content {
+    background-color: var(--light-green) !important;
+    border: 2px solid var(--medical-green) !important;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* Character Counter */
+#charCount {
+    font-weight: 600;
+    color: var(--medical-blue);
+}
+
+/* Empty State */
+#emptyState {
+    color: var(--medical-gray);
+}
+
+#emptyState i {
+    color: var(--medical-blue);
+    opacity: 0.5;
+}
+
+/* Alert Styling */
+.alert {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.alert-success {
+    background-color: var(--light-green);
+    color: #155724;
+    border-left: 4px solid var(--medical-green);
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid var(--medical-red);
+}
+
+/* Copy Button */
+#copyBtn {
+    border: 2px solid var(--medical-green);
+    color: var(--medical-green);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#copyBtn:hover {
+    background-color: var(--medical-green);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .medical-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    #inputText {
+        font-size: 0.9rem;
+    }
+    
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+}
+
+/* Accessibility Improvements */
+.form-label {
+    font-weight: 600;
+    color: var(--medical-blue);
+}
+
+.card-header h5 {
+    font-size: 1.1rem;
+}
+
+/* Animation for content changes */
+#translatedContent {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Focus styles for accessibility */
+.btn:focus,
+.form-control:focus {
+    outline: 2px solid var(--medical-blue);
+    outline-offset: 2px;
+}
+
+/* List styling in info section */
+.list-unstyled li {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
